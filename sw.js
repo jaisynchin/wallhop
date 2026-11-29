@@ -1,7 +1,7 @@
 // Offline cache for 跳墙闯关. Bump VERSION when you upload a new index.html so phones pick it up.
-// Files in shop/ (items.js, graphics) are fetched fresh whenever online, so editing them needs no VERSION bump.
-const VERSION = 'wallhop-v20';
-const CORE = ['./', './index.html', './manifest.webmanifest', './apple-180.png', './icon-192.png', './icon-512.png', './items.js', './maskable-512.png', './plaid-icon.png', './plaid-shirt.png'];
+// questions.js and files in shop/ (items.js, graphics) are fetched fresh whenever online, so editing them needs no VERSION bump.
+const VERSION = 'wallhop-v23';
+const CORE = ['./', './index.html', './manifest.webmanifest', './apple-180.png', './icon-192.png', './icon-512.png', './items.js', './maskable-512.png', './mat-concrete.png', './mat-cutstone.png', './mat-door.png', './mat-glass.png', './mat-gravel.png', './mat-marble.png', './mat-window.png', './plaid-icon.png', './plaid-shirt.png', './questions.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // store items + pictures: network first so edits show up, cache when offline
-  if (url.origin === location.origin && (url.pathname.includes('/shop/')||/items\.js$|\.png$/.test(url.pathname))) {
+  if (url.origin === location.origin && (url.pathname.includes('/shop/')||/(questions|items)\.js$|\.png$/.test(url.pathname))) {
     const plain = url.origin + url.pathname;
     e.respondWith(fetch(req, { cache: 'no-store' }).then(r => { if (r && r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(plain, copy)); } return r; })
       .catch(() => caches.match(plain, { ignoreSearch: true })));

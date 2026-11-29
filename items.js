@@ -1,4 +1,4 @@
-11/* =====================================================================
+/* =====================================================================
    跳墙闯关 — STORE ITEMS  (edit this file to add / change shop items)
    ---------------------------------------------------------------------
    Every item needs:
@@ -24,6 +24,8 @@
      tool   things he USES while playing (tool bar at the bottom; phone: 放/拆 buttons, PC: 1-9 pick, E use, Q take back)
             tool:'block'  build block for the waiting area (saved). amount: blocks per purchase
                           look:'wood'|'bricks'|'cobble'|'stone'|'wool'|'slab'|'leaves' (+ color:'#hex' to tint)
+                          or the HD materials look:'glass'|'marble'|'cutstone'|'gravel'|'concrete'|'window'
+                          door:true with look:'door' = a 2-block door that opens when he walks up
                           or texture:'file.png' from shop/graphics/ (a 16x16 picture on every side)
             tool:'pad'    jump pad, bought once. power: bounce speed (15 ≈ 4 blocks high), max: pads at once
             tool:'egg'    bridge egg. amount per purchase, length: blocks, lasts: seconds before it vanishes
@@ -86,6 +88,14 @@ window.SHOP = {
     {id:'b-wool-b', cat:'tool', tool:'block', name:'蓝色羊毛', icon:'🟦', price:15, amount:1, look:'wool', color:'#4dabf7'},
     {id:'b-leaf',   cat:'tool', tool:'block', name:'树叶方块', icon:'🌿', price:15, amount:1, look:'leaves'},
     {id:'b-plaid',  cat:'tool', tool:'block', name:'格子方块', icon:'plaid-icon.png', price:25, amount:1, texture:'plaid-shirt.png'},
+    // HD building materials (approved set)
+    {id:'b-glass',    cat:'tool', tool:'block', name:'玻璃',   icon:'mat-glass.png',    price:20, amount:1, look:'glass',    about:'看得穿的玻璃'},
+    {id:'b-marble',   cat:'tool', tool:'block', name:'大理石', icon:'mat-marble.png',   price:30, amount:1, look:'marble'},
+    {id:'b-cutstone', cat:'tool', tool:'block', name:'石砖',   icon:'mat-cutstone.png', price:15, amount:1, look:'cutstone'},
+    {id:'b-gravel',   cat:'tool', tool:'block', name:'碎石',   icon:'mat-gravel.png',   price:10, amount:1, look:'gravel'},
+    {id:'b-concrete', cat:'tool', tool:'block', name:'水泥',   icon:'mat-concrete.png', price:15, amount:1, look:'concrete'},
+    {id:'b-window',   cat:'tool', tool:'block', name:'窗户',   icon:'mat-window.png',   price:25, amount:1, look:'window'},
+    {id:'b-door',     cat:'tool', tool:'block', name:'门',     icon:'mat-door.png',     price:40, amount:1, look:'door', door:true, about:'两格高，走过去会自己打开'},
     {id:'jumppad',  cat:'tool', tool:'pad',   name:'弹跳板',   icon:'🟩', price:60, power:15, max:3, color:'#2fb34a', about:'踩上去弹得好高'},
     {id:'bridgeegg',cat:'tool', tool:'egg',   name:'搭桥蛋',   icon:'🥚', price:30, amount:1, length:12, lasts:25, look:'wool', color:'#ffffff', about:'往前铺一条桥，25 秒后消失'}
   ]
